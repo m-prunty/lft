@@ -6,7 +6,7 @@
 /*   By: maprunty <maprunty@student.42heilbronn.de  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/05 15:42:37 by maprunty          #+#    #+#             */
-/*   Updated: 2025/10/15 22:42:10 by maprunty         ###   ########.fr       */
+/*   Updated: 2025/10/16 02:11:20 by maprunty         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,7 @@ char	**ft_split(char const *s, char c)
 	int		n;
 
 	i = 0;
-	res = (char **)ft_calloc(((ft_count(s, c)) + 1), sizeof(char *));
+	res = (char **)ft_calloc((ft_count(s, c) + 1), sizeof(char *));
 	if (!res || !s)
 		return (NULL);
 	while (*s)

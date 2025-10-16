@@ -6,7 +6,7 @@
 /*   By: maprunty <maprunty@student.42heilbronn.de  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/05 15:42:37 by maprunty          #+#    #+#             */
-/*   Updated: 2025/10/10 21:01:48 by maprunty         ###   ########.fr       */
+/*   Updated: 2025/10/16 02:08:27 by maprunty         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,10 +32,10 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	size_t	n;
 
 	n = ft_strlen(s);
+	if (start >= n || len == 0)
+		return (ft_strdup(""));
 	if (start + len > n)
 		len = n - start;
-	if (start > n || len <= 0)
-		return (ft_strdup(""));
 	sub = (char *)malloc(sizeof(char) * (len + 1));
 	if (!sub)
 		return (NULL);
