@@ -6,14 +6,14 @@
 #    By: maprunty <maprunty@student.42heilbronn.de  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/09/05 17:52:46 by maprunty          #+#    #+#              #
-#    Updated: 2025/10/15 22:52:29 by maprunty         ###   ########.fr        #
+#    Updated: 2025/10/16 04:42:50 by maprunty         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME	:= libft.a
 
 CC      := cc 
-CFLAGS  := -Wall -Wextra -Werror -g
+CFLAGS  := -Wall -Wextra -Werror -g 
 
 AR		:= ar
 ARFLAGS := -rcs

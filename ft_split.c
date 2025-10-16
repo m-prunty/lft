@@ -6,7 +6,7 @@
 /*   By: maprunty <maprunty@student.42heilbronn.de  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/05 15:42:37 by maprunty          #+#    #+#             */
-/*   Updated: 2025/10/16 02:11:20 by maprunty         ###   ########.fr       */
+/*   Updated: 2025/10/16 06:41:05 by maprunty         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,17 +58,17 @@ static int	_iter_c(const char *s, char c)
 		s++;
 	return (i);
 }
-
-static char	*_assign_sub(char **res, int n, char *sub)
+static int	_assign_sub(char **res, int i, char *sub)
 {
 	if (!sub)
 	{
-		while (n > 0)
-			free(res[--n]);
+		while (i > 0)
+			free(res[--i]);
 		free(res);
-		return (NULL);
+		return (0);
 	}
-	return (sub);
+	res[i] = sub;
+	return (1);
 }
 
 char	**ft_split(char const *s, char c)
@@ -90,12 +90,12 @@ char	**ft_split(char const *s, char c)
 				n = ft_strlen(s);
 			else
 				n = ft_strchr(s, c) - s;
-			res[i] = _assign_sub(res, i, ft_substr(s, 0, n));
-			if (!res[i])
+			if (!_assign_sub(res, i, ft_substr(s, 0, n)))
 				return (NULL);
 			s += n;
 			i++;
 		}
 	}
+	res[i] = NULL;
 	return (res);
 }
